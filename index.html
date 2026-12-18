@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Directorio de Servicios y Empresas Pijal</title>
+  <title>Directorio de Servicios y Empresas</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter -->
@@ -31,10 +31,6 @@
   </script>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
-
-  <!-- ===================================================================== -->
-  <!-- CONFIGURACIÓN DEL ADMINISTRADOR (Edita este número en el script abajo) -->
-  <!-- ===================================================================== -->
 
   <!-- Encabezado Principal -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
@@ -69,7 +65,7 @@
   <!-- Contenido Principal -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
 
-    <!-- Notificación / Toast (Reemplaza a alert()) -->
+    <!-- Notificación / Toast -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 transition-all duration-300">
       <i id="toast-icon" class="fa-solid fa-circle-check text-whatsapp text-xl"></i>
       <p id="toast-message" class="text-sm font-medium"></p>
@@ -85,10 +81,9 @@
           Promociona tus servicios o tu empresa en minutos
         </h2>
         <p class="text-blue-100 text-sm sm:text-base leading-relaxed">
-          Completa el formulario una sola vez: tu perfil aparecerá al instante en el directorio de esta página y se enviará automáticamente al WhatsApp del administrador para validación y difusión.
+          Completa el formulario una sola vez: tu perfil se guardará en el directorio compartido y se enviará automáticamente al WhatsApp del administrador para validación y difusión.
         </p>
       </div>
-      <!-- Decoración sutil -->
       <div class="hidden md:block absolute -right-10 -bottom-10 w-64 h-64 bg-white/10 rounded-full blur-2xl"></div>
     </section>
 
@@ -106,7 +101,7 @@
         </div>
 
         <form id="serviceForm" class="p-6 sm:p-8 space-y-6">
-          <!-- Selector de Tipo (Pestañas / Radio interactivos) -->
+          <!-- Selector de Tipo -->
           <div>
             <label class="block text-sm font-semibold text-slate-700 mb-3">
               ¿Cómo deseas registrarte? <span class="text-red-500">*</span>
@@ -138,7 +133,6 @@
 
           <!-- Campos Dinámicos -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <!-- Nombre / Razón Social -->
             <div>
               <label for="nombre" id="labelNombre" class="block text-sm font-semibold text-slate-700 mb-1.5">
                 Nombre completo <span class="text-red-500">*</span>
@@ -147,7 +141,6 @@
                 class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brandBlue focus:border-brandBlue outline-none transition text-sm">
             </div>
 
-            <!-- Oficio / Rubro -->
             <div>
               <label for="especialidad" id="labelEspecialidad" class="block text-sm font-semibold text-slate-700 mb-1.5">
                 Profesión, oficio o especialidad <span class="text-red-500">*</span>
@@ -156,7 +149,6 @@
                 class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brandBlue focus:border-brandBlue outline-none transition text-sm">
             </div>
 
-            <!-- Campo dinámico: Experiencia (Profesional) / Persona de Contacto (Empresa) -->
             <div id="groupExperiencia">
               <label for="experiencia" class="block text-sm font-semibold text-slate-700 mb-1.5">
                 Años de experiencia
@@ -177,7 +169,6 @@
                 class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brandBlue focus:border-brandBlue outline-none transition text-sm">
             </div>
 
-            <!-- Tarifa Referencial (Opcional) -->
             <div>
               <label for="tarifa" class="block text-sm font-semibold text-slate-700 mb-1.5">
                 Tarifa referencial <span class="text-slate-400 font-normal">(Opcional)</span>
@@ -186,7 +177,6 @@
                 class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brandBlue focus:border-brandBlue outline-none transition text-sm">
             </div>
 
-            <!-- Ciudad / Cobertura -->
             <div>
               <label for="ciudad" class="block text-sm font-semibold text-slate-700 mb-1.5">
                 Ciudad y cobertura <span class="text-red-500">*</span>
@@ -195,7 +185,6 @@
                 class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brandBlue focus:border-brandBlue outline-none transition text-sm">
             </div>
 
-            <!-- Teléfono / WhatsApp -->
             <div>
               <label for="telefono" class="block text-sm font-semibold text-slate-700 mb-1.5">
                 Teléfono / WhatsApp <span class="text-red-500">*</span>
@@ -205,7 +194,6 @@
               <p class="text-[11px] text-slate-400 mt-1">Se usará para que los clientes te escriban directamente.</p>
             </div>
 
-            <!-- Correo Electrónico (Opcional) -->
             <div class="md:col-span-2">
               <label for="correo" class="block text-sm font-semibold text-slate-700 mb-1.5">
                 Correo electrónico <span class="text-slate-400 font-normal">(Opcional)</span>
@@ -214,7 +202,6 @@
                 class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brandBlue focus:border-brandBlue outline-none transition text-sm">
             </div>
 
-            <!-- Descripción -->
             <div class="md:col-span-2">
               <label for="descripcion" class="block text-sm font-semibold text-slate-700 mb-1.5">
                 Descripción de los servicios <span class="text-red-500">*</span>
@@ -228,7 +215,7 @@
           <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex items-start gap-3">
             <i class="fa-brands fa-whatsapp text-whatsapp text-2xl mt-0.5"></i>
             <div class="text-xs sm:text-sm text-emerald-900">
-              <span class="font-bold">¿Qué pasa al enviar?</span> Tu registro se publicará al instante en la lista inferior y se abrirá WhatsApp con el mensaje listo para enviar al administrador (<span id="adminPhonePreview" class="font-mono font-semibold"></span>).
+              <span class="font-bold">¿Qué pasa al enviar?</span> Tu registro se guardará en el directorio compartido y se abrirá WhatsApp con el mensaje listo para enviar al administrador (<span id="adminPhonePreview" class="font-mono font-semibold"></span>).
             </div>
           </div>
 
@@ -237,7 +224,7 @@
             <button type="reset" onclick="setTimeout(toggleFormType, 10)" class="w-full sm:w-auto px-6 py-3.5 rounded-xl border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 transition text-sm">
               Limpiar formulario
             </button>
-            <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-whatsapp hover:bg-whatsappDark text-white font-bold shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 text-sm sm:text-base">
+            <button type="submit" id="submitBtn" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-whatsapp hover:bg-whatsappDark text-white font-bold shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 text-sm sm:text-base">
               <i class="fa-brands fa-whatsapp text-xl"></i>
               Publicar y Enviar a WhatsApp
             </button>
@@ -258,23 +245,26 @@
           </p>
         </div>
 
-        <!-- Botón discreto para restaurar/limpiar datos de prueba -->
-        <button onclick="clearAllListings()" class="self-start md:self-auto text-xs font-medium text-slate-400 hover:text-red-500 transition flex items-center gap-1.5">
-          <i class="fa-regular fa-trash-can"></i>
-          Limpiar directorio local
-        </button>
+        <div class="flex items-center gap-4 self-start md:self-auto">
+          <button type="button" onclick="loadListings(true)" class="text-xs font-medium text-brandBlue hover:underline transition flex items-center gap-1.5">
+            <i class="fa-solid fa-rotate"></i>
+            Actualizar desde hoja
+          </button>
+          <button type="button" onclick="clearAllListings()" class="text-xs font-medium text-slate-400 hover:text-red-500 transition flex items-center gap-1.5">
+            <i class="fa-regular fa-trash-can"></i>
+            Limpiar caché local
+          </button>
+        </div>
       </div>
 
       <!-- Barra de Búsqueda y Filtros -->
       <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
-        <!-- Buscador -->
         <div class="relative flex-1">
           <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
           <input type="text" id="searchInput" oninput="renderDirectory()" placeholder="Buscar por oficio, nombre, empresa o ciudad..."
             class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brandBlue focus:border-brandBlue outline-none text-sm transition bg-slate-50 focus:bg-white">
         </div>
 
-        <!-- Filtros por Tipo -->
         <div class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
           <button type="button" onclick="setFilter('todos')" id="filter-todos"
             class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-brandBlue text-white shadow-sm">
@@ -292,9 +282,7 @@
       </div>
 
       <!-- Contenedor de Tarjetas -->
-      <div id="directoryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Las tarjetas se generan dinámicamente con JavaScript -->
-      </div>
+      <div id="directoryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
       <!-- Estado vacío -->
       <div id="emptyState" class="hidden bg-white rounded-3xl border border-dashed border-slate-300 p-12 text-center">
@@ -314,9 +302,9 @@
   <footer class="bg-white border-t border-slate-200 mt-16">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500">
       <p>© <span id="currentYear"></span> Directorio de Servicios y Empresas. Plataforma gratuita.</p>
-      <p class="flex items-center gap-1.5">
-        <i class="fa-solid fa-database text-brandBlue"></i>
-        Almacenamiento local activo en este navegador
+      <p class="flex items-center gap-1.5" id="syncStatus">
+        <i class="fa-solid fa-cloud text-brandBlue"></i>
+        Conectado a Google Sheets
       </p>
     </div>
   </footer>
@@ -324,17 +312,28 @@
   <!-- Lógica de la Aplicación -->
   <script>
     // =========================================================================
-    // CONFIGURACIÓN: Cambia este número por el WhatsApp del Administrador
-    // Usa código de país sin el signo "+" ni espacios (Ej. Ecuador: 593991234567)
+    // CONFIGURACIÓN DEL ADMINISTRADOR Y BASE DE DATOS (GOOGLE SHEETS)
     // =========================================================================
-    const ADMIN_WHATSAPP_NUMBER = "593998813858";
-    const STORAGE_KEY = "directorio_servicios_empresas_v1";
+    const ADMIN_WHATSAPP_RAW = "998813858";
+    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwARmladDrzqnVKLK19VS9RUpTyjSyP3ycr2uMZnJCc6fM-XL3X7lQhxuVW-H65r1QyGw/exec";
+    const STORAGE_KEY = "directorio_servicios_empresas_cache_v2";
 
-    // Estado de la aplicación
+    // Normaliza número para wa.me (Ecuador: 998813858 o 0998813858 -> 593998813858)
+    function normalizeAdminWhatsApp(raw) {
+      let digits = String(raw || "").replace(/\D/g, "");
+      if (digits.length === 9 && digits.startsWith("9")) {
+        digits = "593" + digits;
+      } else if (digits.length === 10 && digits.startsWith("0")) {
+        digits = "593" + digits.substring(1);
+      }
+      return digits;
+    }
+
+    const ADMIN_WHATSAPP_NUMBER = normalizeAdminWhatsApp(ADMIN_WHATSAPP_RAW);
+
     let currentFilter = "todos";
     let listings = [];
 
-    // Datos de ejemplo precargados (si localStorage está vacío)
     const SAMPLE_DATA = [
       {
         id: "demo-1",
@@ -377,41 +376,115 @@
       }
     ];
 
-    // Inicialización al cargar la página
     document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("currentYear").textContent = new Date().getFullYear();
-      document.getElementById("adminPhonePreview").textContent = `+${ADMIN_WHATSAPP_NUMBER}`;
-      loadListings();
+      document.getElementById("adminPhonePreview").textContent = `+${ADMIN_WHATSAPP_NUMBER} (${ADMIN_WHATSAPP_RAW})`;
       toggleFormType();
-      renderDirectory();
+      loadListings(false);
     });
 
-    // Cargar datos desde localStorage o usar ejemplos
-    function loadListings() {
+    // Convierte filas provenientes de Google Sheets al modelo interno de tarjeta
+    function mapSheetRowToEntry(row) {
+      const rawTipo = String(row.tipo || "profesional").toLowerCase().trim();
+      const tipo = rawTipo === "empresa" ? "empresa" : "profesional";
+      return {
+        id: String(row.id || "sheet-" + Math.random().toString(36).slice(2, 9)),
+        tipo,
+        nombre: String(row.nombre || "").trim(),
+        especialidad: String(row.categoria || row.especialidad || "").trim(),
+        extra: String(row.experiencia_o_contacto || row.extra || "").trim(),
+        tarifa: String(row.tarifa_o_web || row.tarifa || "").trim(),
+        ciudad: String(row.ciudad || "").trim(),
+        telefono: String(row.telefono || "").trim(),
+        correo: String(row.email || row.correo || "").trim(),
+        descripcion: String(row.descripcion || "").trim(),
+        fecha: formatSheetDate(row.fecha)
+      };
+    }
+
+    function formatSheetDate(rawDate) {
+      if (!rawDate) return "Reciente";
+      const parsed = new Date(rawDate);
+      if (!Number.isNaN(parsed.getTime())) {
+        return parsed.toLocaleDateString("es-EC", { day: "2-digit", month: "short", year: "numeric" });
+      }
+      return String(rawDate);
+    }
+
+    // Convierte un registro interno al payload esperado por Google Sheets
+    function mapEntryToSheetPayload(entry) {
+      return {
+        id: entry.id,
+        fecha: entry.fecha || new Date().toISOString(),
+        tipo: entry.tipo,
+        nombre: entry.nombre,
+        categoria: entry.especialidad,
+        experiencia_o_contacto: entry.extra,
+        tarifa_o_web: entry.tarifa,
+        descripcion: entry.descripcion,
+        ciudad: entry.ciudad,
+        telefono: entry.telefono,
+        email: entry.correo
+      };
+    }
+
+    // Cargar datos desde Google Sheets con respaldo en localStorage y ejemplos
+    async function loadListings(showFeedback = false) {
+      const syncStatus = document.getElementById("syncStatus");
+
+      // Primero mostrar caché local o ejemplos de inmediato para que la UI cargue rápido
       try {
         const stored = localStorage.getItem(STORAGE_KEY);
-        if (stored) {
-          listings = JSON.parse(stored);
-        } else {
-          listings = [...SAMPLE_DATA];
-          saveListings();
+        listings = stored ? JSON.parse(stored) : [...SAMPLE_DATA];
+      } catch (err) {
+        listings = [...SAMPLE_DATA];
+      }
+      renderDirectory();
+
+      if (!SHEET_API_URL || SHEET_API_URL.includes("PEGA_AQUI")) {
+        return;
+      }
+
+      try {
+        const response = await fetch(`${SHEET_API_URL}?t=${Date.now()}`, { cache: "no-store" });
+        const data = await response.json();
+
+        if (data && data.ok && Array.isArray(data.items)) {
+          const sheetItems = data.items
+            .map(mapSheetRowToEntry)
+            .filter(item => item.nombre && item.descripcion);
+
+          // Si la hoja tiene registros reales, los mostramos junto a los demos
+          listings = sheetItems.length > 0 ? [...sheetItems, ...SAMPLE_DATA] : [...SAMPLE_DATA];
+          saveListingsCache();
+          renderDirectory();
+
+          if (syncStatus) {
+            syncStatus.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600"></i> Sincronizado con Google Sheets (${sheetItems.length} publicados)`;
+          }
+          if (showFeedback) {
+            showToast("Directorio actualizado desde Google Sheets.");
+          }
         }
       } catch (err) {
-        console.error("Error leyendo localStorage:", err);
-        listings = [...SAMPLE_DATA];
+        console.warn("No se pudo sincronizar con Google Sheets:", err);
+        if (syncStatus) {
+          syncStatus.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-amber-500"></i> Mostrando caché local (sin conexión a hoja)`;
+        }
+        if (showFeedback) {
+          showToast("No se pudo actualizar desde la hoja. Revisa tu conexión.", true);
+        }
       }
     }
 
-    // Guardar en localStorage
-    function saveListings() {
+    function saveListingsCache() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(listings));
       } catch (err) {
-        console.error("Error guardando en localStorage:", err);
+        console.error("Error guardando caché local:", err);
       }
     }
 
-    // Alternar campos dinámicos según si es Profesional o Empresa
     function toggleFormType() {
       const tipo = document.querySelector('input[name="tipo"]:checked').value;
       const labelNombre = document.getElementById("labelNombre");
@@ -450,20 +523,19 @@
       }
     }
 
-    // Limpiar formato de número telefónico para enlaces wa.me
     function cleanPhoneForWhatsApp(rawPhone) {
-      let digits = rawPhone.replace(/\D/g, "");
-      // Si es número local de Ecuador (10 dígitos empezando en 09), convertir a 5939...
-      if (digits.length === 10 && digits.startsWith("0")) {
+      let digits = String(rawPhone || "").replace(/\D/g, "");
+      if (digits.length === 9 && digits.startsWith("9")) {
+        digits = "593" + digits;
+      } else if (digits.length === 10 && digits.startsWith("0")) {
         digits = "593" + digits.substring(1);
       }
       return digits;
     }
 
-    // Escapar HTML para evitar inyecciones
     function escapeHTML(str) {
       if (!str) return "";
-      return str.replace(/[&<>"']/g, function(m) {
+      return String(str).replace(/[&<>"']/g, function(m) {
         return {
           "&": "&amp;",
           "<": "&lt;",
@@ -474,7 +546,6 @@
       });
     }
 
-    // Mostrar notificación elegante (sin alert)
     function showToast(message, isError = false) {
       const toast = document.getElementById("toast");
       const toastMsg = document.getElementById("toast-message");
@@ -491,16 +562,20 @@
       }, 4500);
     }
 
-    // Manejar el envío del formulario
-    document.getElementById("serviceForm").addEventListener("submit", function(e) {
+    document.getElementById("serviceForm").addEventListener("submit", async function(e) {
       e.preventDefault();
+
+      const submitBtn = document.getElementById("submitBtn");
+      submitBtn.disabled = true;
 
       const tipo = document.querySelector('input[name="tipo"]:checked').value;
       const nombre = document.getElementById("nombre").value.trim();
       const especialidad = document.getElementById("especialidad").value.trim();
       const extra = tipo === "profesional"
         ? document.getElementById("experiencia").value
-        : (document.getElementById("contactoEmpresa").value.trim() ? `Contacto: ${document.getElementById("contactoEmpresa").value.trim()}` : "Sin representante especificado");
+        : (document.getElementById("contactoEmpresa").value.trim()
+            ? `Contacto: ${document.getElementById("contactoEmpresa").value.trim()}`
+            : "Sin representante especificado");
       const tarifa = document.getElementById("tarifa").value.trim();
       const ciudad = document.getElementById("ciudad").value.trim();
       const telefono = document.getElementById("telefono").value.trim();
@@ -521,10 +596,22 @@
         fecha: new Date().toLocaleDateString("es-EC", { day: "2-digit", month: "short", year: "numeric" })
       };
 
-      // Agregar al inicio de la lista y guardar en localStorage
+      // Mostrar en pantalla de inmediato y guardar en caché local
       listings.unshift(newEntry);
-      saveListings();
+      saveListingsCache();
       renderDirectory();
+
+      // Enviar a Google Sheets mediante Apps Script
+      try {
+        await fetch(SHEET_API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(mapEntryToSheetPayload(newEntry))
+        });
+      } catch (err) {
+        console.warn("Error enviando a Google Sheets:", err);
+      }
 
       // Construir mensaje formateado para WhatsApp
       const tipoTexto = tipo === "profesional" ? "Profesional Independiente" : "Empresa / Negocio";
@@ -543,21 +630,18 @@
 
       const whatsappUrl = `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
-      // Reiniciar formulario y mostrar confirmación
       this.reset();
       toggleFormType();
-      showToast("¡Publicado en el directorio! Abriendo WhatsApp...");
+      submitBtn.disabled = false;
+      showToast("¡Guardado y enviado a WhatsApp!");
 
-      // Desplazarse suavemente al directorio
       document.getElementById("directorio-publicado").scrollIntoView({ behavior: "smooth" });
 
-      // Abrir WhatsApp automáticamente en una nueva pestaña
       setTimeout(() => {
         window.open(whatsappUrl, "_blank", "noopener,noreferrer");
       }, 400);
     });
 
-    // Cambiar filtro de categoría
     function setFilter(filter) {
       currentFilter = filter;
       const buttons = document.querySelectorAll(".filter-btn");
@@ -573,34 +657,29 @@
       renderDirectory();
     }
 
-    // Eliminar un registro específico
     function deleteEntry(id) {
       listings = listings.filter(item => item.id !== id);
-      saveListings();
+      saveListingsCache();
       renderDirectory();
-      showToast("Registro eliminado del directorio local.");
+      showToast("Registro ocultado en este navegador.");
     }
 
-    // Limpiar todos los registros
     function clearAllListings() {
-      listings = [];
-      saveListings();
+      listings = [...SAMPLE_DATA];
+      saveListingsCache();
       renderDirectory();
-      showToast("Directorio local limpiado.");
+      showToast("Caché local restablecida.");
     }
 
-    // Renderizar tarjetas del directorio
     function renderDirectory() {
       const grid = document.getElementById("directoryGrid");
       const emptyState = document.getElementById("emptyState");
       const searchTerm = document.getElementById("searchInput").value.trim().toLowerCase();
 
-      // Actualizar contadores
       document.getElementById("count-todos").textContent = listings.length;
       document.getElementById("count-profesional").textContent = listings.filter(i => i.tipo === "profesional").length;
       document.getElementById("count-empresa").textContent = listings.filter(i => i.tipo === "empresa").length;
 
-      // Filtrar resultados
       const filtered = listings.filter(item => {
         const matchesType = currentFilter === "todos" || item.tipo === currentFilter;
         const matchesSearch =
@@ -633,18 +712,16 @@
         return `
           <article class="bg-white rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between overflow-hidden group">
             <div class="p-6 space-y-4">
-              <!-- Cabecera de tarjeta -->
               <div class="flex items-start justify-between gap-2">
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-semibold ${badgeClass}">
                   <i class="fa-solid ${badgeIcon}"></i>
                   ${badgeLabel}
                 </span>
-                <button onclick="deleteEntry('${item.id}')" title="Eliminar registro" class="text-slate-300 hover:text-red-500 transition p-1">
+                <button onclick="deleteEntry('${escapeHTML(item.id)}')" title="Ocultar registro en este navegador" class="text-slate-300 hover:text-red-500 transition p-1">
                   <i class="fa-regular fa-trash-can text-sm"></i>
                 </button>
               </div>
 
-              <!-- Título y especialidad -->
               <div>
                 <h3 class="text-lg font-bold text-slate-900 leading-snug group-hover:text-brandBlue transition">
                   ${escapeHTML(item.nombre)}
@@ -654,12 +731,10 @@
                 </p>
               </div>
 
-              <!-- Descripción -->
               <p class="text-sm text-slate-600 leading-relaxed line-clamp-4">
                 ${escapeHTML(item.descripcion)}
               </p>
 
-              <!-- Detalles -->
               <ul class="space-y-2 text-xs text-slate-500 pt-2 border-t border-slate-100">
                 <li class="flex items-center gap-2">
                   <i class="fa-solid fa-location-dot text-slate-400 w-4 text-center"></i>
@@ -683,7 +758,6 @@
               </ul>
             </div>
 
-            <!-- Botón de Contacto WhatsApp -->
             <div class="px-6 pb-6 pt-2">
               <a href="${waLink}" target="_blank" rel="noopener noreferrer"
                 class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-whatsapp hover:bg-whatsappDark text-white font-bold text-sm transition shadow-sm">
